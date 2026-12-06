@@ -11,11 +11,11 @@
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wakatto is over, but we might come back.">
-<meta property="og:description" content="Thanks for writing with us. Stay tuned.">
+<meta property="og:description" content="Thanks for writing with us.">
 <meta property="og:url" content="https://www.wakatto.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wakatto is over, but we might come back.">
-<meta name="twitter:description" content="Thanks for writing with us. Stay tuned.">
+<meta name="twitter:description" content="Thanks for writing with us.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,153 +246,128 @@
     width: 100%;
     max-width: 1680px;
     margin-inline: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
-    align-items: stretch;
-    gap: clamp(8px, 2vw, 40px);
-    min-height: 0;
-  }
-
-  /* Character column */
-  .char-col{
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-    padding-bottom: clamp(6px, 7vh, 84px);
-  }
-
-  .bob-wrap{
-    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: fit-content;
-    max-width: 100%;
+    justify-content: center;
+    gap: clamp(96px, 11vh, 140px);
+    min-height: 0;
   }
 
-  .bob-glow{
-    position: absolute;
-    left: 50%;
-    bottom: 2%;
-    width: 130%;
-    height: 64%;
-    transform: translateX(-50%);
-    pointer-events: none;
-    background: radial-gradient(50% 50% at 50% 62%, rgba(255,150,40,.24) 0%, rgba(255,130,20,.08) 46%, rgba(0,0,0,0) 74%);
-    animation: glow-pulse 9s var(--ease-io) infinite;
-  }
-
-  /* Bob's speech bubble — sits just above his head, not at the top of the
-     stage box (the 3D camera leaves a lot of margin up there). */
-  .bob-say{
-    position: absolute;
-    left: 50%;
-    bottom: 75%;
-    width: max-content;
-    max-width: min(310px, 78vw);
-    padding: 11px 15px;
-    border-radius: 14px;
-    background: rgba(24,16,11,.94);
-    border: 1px solid rgba(245,158,11,.34);
-    box-shadow: 0 10px 34px -14px rgba(0,0,0,.85), 0 0 0 1px rgba(0,0,0,.35);
-    color: #f7ecdd;
-    font-size: clamp(.78rem, 1vw, .92rem);
-    line-height: 1.35;
+  /* Copy block, centred above the cast */
+  .copy-col{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    letter-spacing: -.005em;
-    opacity: 0;
-    transform: translate(-50%, 8px) scale(.96);
-    transition: opacity .3s ease, transform .34s var(--ease-soft);
-    pointer-events: none;
-    z-index: 6;
+    gap: clamp(18px, 3vh, 34px);
   }
-  .bob-say.is-on{ opacity: 1; transform: translate(-50%, 0) scale(1); }
-  .bob-say::after{
+
+  /* ---------------------------------------------------------------
+     The cast: four characters, four canvases
+     --------------------------------------------------------------- */
+  .cast-row{
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-inline: auto;
+    gap: clamp(6px, 1.6vw, 28px);
+    width: 100%;
+    max-width: 1180px;
+  }
+
+  .cast-panel{
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cast-canvas{
+    position: relative;
+    width: 100%;
+    height: clamp(190px, 30vh, 320px);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    opacity: 0;
+    transition: opacity .8s ease;
+  }
+  .cast.is-live .cast-canvas{ opacity: 1; }
+  .cast-canvas > div,
+  .cast-canvas canvas{ display: block; width: 100% !important; height: 100% !important; }
+
+  .cast-name{
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: clamp(2rem, 2.5vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .cast-name::before{
     content:'';
-    position:absolute;
+    width: 3px;
+    height: 1em;
+    border-radius: 2px;
+    background: var(--amber);
+    box-shadow: 0 0 10px rgba(245,158,11,.6);
+  }
+
+  /* Speech bubble, one per panel, above that character */
+  .cast-say{
+    position: absolute;
     left: 50%;
-    bottom: -7px;
-    width: 12px;
-    height: 12px;
+    bottom: calc(100% - 30px);
+    transform: translate(-50%, 6px);
+    width: max-content;
+    max-width: min(440px, 88vw);
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: rgba(24,16,11,.95);
+    border: 1px solid rgba(245,158,11,.34);
+    box-shadow: 0 10px 30px -14px rgba(0,0,0,.85);
+    color: #f7ecdd;
+    font-size: clamp(1.4rem, 1.68vw, 1.6rem);
+    line-height: 1.3;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .28s ease, transform .3s var(--ease-soft);
+    z-index: 4;
+  }
+  .cast-say.is-on{ opacity: 1; transform: translate(-50%, 0); }
+  /* an empty bubble must not leave its tail poking out while it fades */
+  .cast-say:not(.is-on){
+    visibility: hidden;
+    transition: opacity .2s ease, visibility 0s .2s;
+  }
+  .cast-say::after{
+    content:'';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 10px;
+    height: 10px;
     transform: translateX(-50%) rotate(45deg);
-    background: rgba(24,16,11,.94);
+    background: rgba(24,16,11,.95);
     border-right: 1px solid rgba(245,158,11,.34);
     border-bottom: 1px solid rgba(245,158,11,.34);
   }
 
-  /* Character stage: the SVG stand-in and the live canvas share one box,
-     so nothing shifts when the 3D scene takes over. The stage is sized to the
-     character's widest pose (arms open), not his resting silhouette. */
-  .bob-stage{
-    position: relative;
-    height: var(--bob-h);
-    width: calc(var(--bob-h) * 1.06);
-    max-width: 100%;
-    /* a double-click must not start a text selection, or it swallows the drag */
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-  }
-  .bob-stage > *{
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .bob{ overflow: visible; animation: rise-figure 1.2s var(--ease-soft) .35s both; transition: opacity .5s ease; }
-
-  .bob3d-mount{ opacity: 0; transition: opacity .7s ease; }  .bob3d-mount > div,
-  .bob3d-mount canvas{ display: block; width: 100% !important; height: 100% !important; }
-  .has-3d .bob{ opacity: 0; pointer-events: none; }
-  .has-3d .bob, .has-3d .bob *{ animation: none !important; }
-  .has-3d .bob3d-mount{ opacity: 1; }
-
-  /* transform-origin is measured from the viewBox corner (-6, 32) */
-  .bob-figure{ transform-box: view-box; transform-origin: 179px 406px; animation: body-bob 5.4s var(--ease-io) infinite; }
-  .bob-head-g{ transform-box: view-box; transform-origin: 179px 164px; animation: head-tilt 7.2s var(--ease-io) infinite; }
-  .bob-arm-raised{ transform-box: view-box; transform-origin: 126px 176px; animation: wave 2.9s var(--ease-io) infinite; }
-  .bob-eyes{ transform-box: fill-box; transform-origin: center; animation: blink 7.4s linear infinite; }
-  .bob-shadow{ transform-box: fill-box; transform-origin: center; animation: shadow-bob 5.4s var(--ease-io) infinite; }
-
-  /* Name plate */
-  .name-tag{
-    position: relative;
-    left: 3%;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: clamp(2px, .6vh, 10px);
-    font-size: clamp(.85rem, 1.05vw, 1.05rem);
-    font-weight: 500;
-    letter-spacing: .01em;
-    color: #fff;
-    animation: rise 1s var(--ease-soft) .9s both;
-  }
-  .name-tag::before{
-    content:'';
-    width: 3px;
-    height: 1.05em;
-    border-radius: 2px;
-    background: var(--amber);
-    box-shadow: 0 0 12px rgba(245,158,11,.6);
-  }
-
-  /* Copy column */
-  .copy-col{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: clamp(26px, 5vh, 56px);
-    padding-bottom: clamp(40px, 9vh, 120px);
-    padding-left: clamp(0px, 1vw, 16px);
-  }
+  .cast{ position: relative; width: 100%; }
 
   h1{
     margin: 0;
     font-weight: 700;
-    font-size: clamp(2.1rem, 5.1vw, 5.3rem);
+    font-size: clamp(1.4rem, 3.4vw, 3.53rem);
     line-height: 1.06;
     letter-spacing: -.035em;
     text-wrap: balance;
@@ -401,8 +376,13 @@
 
   .hl-1{
     display: block;
-    color: #fff;
     animation: rise 1s var(--ease-soft) .2s both, drift-text 9s var(--ease-io) 1.4s infinite;
+  }
+  .hl-a{ color: #FFB020; }
+  .hl-b{
+    color: #000;
+    /* black on a near-black page: a warm rim keeps the silhouette legible */
+    text-shadow: 0 0 18px rgba(255,170,60,.30), 0 0 46px rgba(255,140,30,.16);
   }
 
   .hl-2{
@@ -419,40 +399,6 @@
   }
   @supports not ((-webkit-background-clip: text) or (background-clip: text)){
     .hl-2{ color: var(--amber); -webkit-text-fill-color: var(--amber); background: none; }
-  }
-
-  /* Stay tuned pill */
-  .pill{
-    position: relative;
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: clamp(10px, 1vw, 16px);
-    margin: 0;
-    padding: clamp(12px, 1.5vh, 20px) clamp(24px, 2.4vw, 40px);
-    border-radius: 999px;
-    border: 1.5px solid rgba(245,158,11,.62);
-    background: linear-gradient(180deg, rgba(245,158,11,.10), rgba(245,158,11,.03));
-    color: #fff;
-    font-size: clamp(1rem, 1.6vw, 1.6rem);
-    font-weight: 600;
-    letter-spacing: -.01em;
-    line-height: 1.1;
-    white-space: nowrap;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    box-shadow:
-      0 0 0 0 rgba(245,158,11,0),
-      0 14px 44px -18px rgba(245,158,11,.55);
-    animation: rise 1s var(--ease-soft) .46s both, pill-glow 6s var(--ease-io) infinite;
-  }
-
-  .pill .bell{
-    width: clamp(20px, 1.9vw, 30px);
-    height: auto;
-    color: var(--amber);
-    transform-origin: 50% 12%;
-    animation: bell-swing 6s var(--ease-io) infinite;
   }
 
   /* Footer */
@@ -559,19 +505,6 @@
     50%     { transform: scale(.92); opacity: .42; }
   }
 
-  @keyframes pill-glow{
-    0%, 100%{ box-shadow: 0 0 0 0 rgba(245,158,11,0), 0 14px 44px -18px rgba(245,158,11,.45); }
-    50%     { box-shadow: 0 0 0 6px rgba(245,158,11,.06), 0 18px 52px -16px rgba(245,158,11,.7); }
-  }
-
-  @keyframes bell-swing{
-    0%, 62%, 100%{ transform: rotate(0deg); }
-    68%          { transform: rotate(12deg); }
-    74%          { transform: rotate(-9deg); }
-    80%          { transform: rotate(5deg); }
-    86%          { transform: rotate(-2deg); }
-  }
-
   /* ---------------------------------------------------------------
      Responsive
      --------------------------------------------------------------- */
@@ -579,10 +512,11 @@
     .page{ padding-top: clamp(20px, 4vh, 34px); }
 
     .main{
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto auto;
       align-content: center;
-      gap: clamp(14px, 3.5vh, 44px);
+      /* room for the speech bubble that floats above the first row */
+      gap: clamp(58px, 9vh, 104px);
     }
 
     .copy-col{
@@ -593,29 +527,45 @@
       gap: clamp(20px, 3.5vh, 34px);
     }
 
-    h1{ max-width: 100%; font-size: clamp(1.9rem, 8.4vw, 3rem); }
-    .pill{ align-self: center; }
+    h1{ max-width: 100%; font-size: clamp(1.27rem, 5.6vw, 2rem); }
 
-    .char-col{ justify-content: center; padding-bottom: clamp(20px, 6vh, 64px); }
-    :root{ --bob-h: clamp(240px, 40vh, 380px); }
-    .name-tag{ margin-top: 4px; }
+    .cast-canvas{ height: clamp(150px, 22vh, 240px); }
+    .cast-name{ font-size: clamp(1.45rem, 6.4vw, 2rem); gap: 6px; }
+    .cast-say{
+      max-width: min(330px, 84vw);
+      font-size: 1.3rem;
+      padding: 11px 14px;
+    }
+    /* keep the outer bubbles inside the viewport, tail still pointing home */
+    .cast-panel:first-child .cast-say{ left: 4px; transform: translate(0, 6px); }
+    .cast-panel:first-child .cast-say.is-on{ transform: translate(0, 0); }
+    .cast-panel:first-child .cast-say::after{ left: 34px; }
+    .cast-panel:last-child .cast-say{ left: auto; right: 4px; transform: translate(0, 6px); }
+    .cast-panel:last-child .cast-say.is-on{ transform: translate(0, 0); }
+    .cast-panel:last-child .cast-say::after{ left: auto; right: 34px; }
     .foot{ flex-wrap: wrap; row-gap: 6px; text-align: center; }
+  }
+
+  /* four across is too tight on a phone — go 2x2 so each face is readable */
+  @media (max-width: 700px){
+    /* the row gap is the space the lower row's bubble lives in, so it must
+       clear the upper row's name plate */
+    .cast-row{ flex-wrap: wrap; gap: 74px 8px; }
+    .cast-panel{ flex: 0 0 calc(50% - 4px); max-width: calc(50% - 4px); }
+    .cast-canvas{ height: clamp(132px, 18vh, 180px); }
+    .cast-say{ max-width: min(300px, 82vw); }
   }
 
   @media (min-width: 1800px){
     .main{ max-width: 1900px; }
-    h1{ font-size: 6rem; }
+    h1{ font-size: 4rem; }
     .brand .word{ font-size: 13rem; }
-    .pill{ font-size: 1.75rem; padding: 22px 44px; }
-    .pill .bell{ width: 32px; }
-    :root{ --bob-h: 820px; }
-    .name-tag{ font-size: 1.05rem; }
+    .cast-row{ max-width: 1300px; }
+    .cast-canvas{ height: clamp(240px, 32vh, 380px); }
   }
 
   @media (max-height: 640px) and (min-width: 901px){
-    :root{ --bob-h: clamp(220px, 42vh, 360px); }
-    h1{ font-size: clamp(1.7rem, 3.7vw, 3.1rem); }
-    .char-col{ padding-bottom: 5vh; }
+    h1{ font-size: clamp(1.13rem, 2.47vw, 2.07rem); }
     .copy-col{ padding-bottom: 7vh; gap: 22px; }
     .foot{ padding-top: 6px; padding-bottom: 10px; }
   }
@@ -746,136 +696,16 @@
 
     <div class="main">
 
-      <!-- ---------------- Bob ---------------- -->
-      <div class="char-col">
-        <div class="bob-wrap">
-          <div class="bob-glow" aria-hidden="true"></div>
-          <div class="bob-say" aria-hidden="true"><span class="bob-say-text"></span></div>
-
-          <div class="bob-stage" role="group" aria-label="Bob, the Wakatto character">
-            <div class="bob3d-mount" aria-hidden="true"></div>
-            <svg class="bob" viewBox="-6 32 332 436" aria-hidden="true">
-
-            <defs>
-              <linearGradient id="gAmber" x1="0.04" y1="0" x2="0.96" y2="0.85">
-                <stop offset="0"   stop-color="#FFC14F"/>
-                <stop offset=".42" stop-color="#FAA31D"/>
-                <stop offset="1"   stop-color="#E67C09"/>
-              </linearGradient>
-              <linearGradient id="gAmberLeg" x1="0" y1="0" x2="1" y2="0.7">
-                <stop offset="0"   stop-color="#FBA92A"/>
-                <stop offset="1"   stop-color="#DC7209"/>
-              </linearGradient>
-              <linearGradient id="gTan" x1="0.05" y1="0" x2="0.95" y2="1">
-                <stop offset="0"   stop-color="#F7DBB6"/>
-                <stop offset=".5"  stop-color="#EBC79A"/>
-                <stop offset="1"   stop-color="#D8A876"/>
-              </linearGradient>
-              <linearGradient id="gHair" x1="0" y1="0" x2="1" y2="0.8">
-                <stop offset="0"   stop-color="#7C4C2D"/>
-                <stop offset=".55" stop-color="#5F3620"/>
-                <stop offset="1"   stop-color="#452415"/>
-              </linearGradient>
-              <radialGradient id="gShadow" cx=".5" cy=".5" r=".5">
-                <stop offset="0"   stop-color="#000" stop-opacity=".72"/>
-                <stop offset=".55" stop-color="#000" stop-opacity=".34"/>
-                <stop offset="1"   stop-color="#000" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-
-            <ellipse class="bob-shadow" cx="175" cy="443" rx="114" ry="19" fill="url(#gShadow)"/>
-
-            <g class="bob-figure">
-
-              <!-- ===== raised, waving arm ===== -->
-              <g class="bob-arm-raised">
-                <path d="M97 100 H143 V192 A23 23 0 0 1 97 192 Z" fill="url(#gAmber)"/>
-                <rect x="97" y="64" width="46" height="40" rx="9" fill="url(#gTan)"/>
-                <rect x="97" y="100" width="46" height="9" fill="#C49A6F" opacity=".28"/>
-              </g>
-
-              <!-- ===== legs ===== -->
-              <g>
-                <polygon points="112,332 134,314 184,314 162,332" fill="#FFD07A"/>
-                <polygon points="162,332 184,314 184,420 162,438" fill="#BE6408"/>
-                <rect x="112" y="332" width="50" height="106" fill="url(#gAmberLeg)"/>
-              </g>
-              <g>
-                <polygon points="182,332 204,314 254,314 232,332" fill="#FFD07A"/>
-                <polygon points="232,332 254,314 254,420 232,438" fill="#BE6408"/>
-                <rect x="182" y="332" width="50" height="106" fill="url(#gAmberLeg)"/>
-              </g>
-
-              <!-- ===== resting arm + hand ===== -->
-              <g>
-                <rect x="244" y="184" width="48" height="98" fill="#C1660A"/>
-                <rect x="286" y="184" width="6" height="98" fill="#A85406"/>
-                <path d="M244 276 H290 Q300 276 300 288 V314 Q300 330 284 330 H244 Z" fill="url(#gTan)"/>
-                <path d="M296 290 V316" stroke="#C49A6F" stroke-width="6" stroke-opacity=".4" stroke-linecap="round"/>
-              </g>
-
-              <!-- ===== body ===== -->
-              <g>
-                <polygon points="100,186 122,168 266,168 244,186" fill="#FFD07A"/>
-                <polygon points="244,186 266,168 266,320 244,338" fill="#C1660A"/>
-                <rect x="100" y="186" width="144" height="152" fill="url(#gAmber)"/>
-
-                <!-- shirt detail -->
-                <rect x="140" y="206" width="10" height="50" rx="5" fill="#FFF3DA" opacity=".92"/>
-                <rect x="162" y="206" width="10" height="50" rx="5" fill="#FFF3DA" opacity=".92"/>
-                <rect x="144" y="292" width="58" height="12" rx="6" fill="#8A4408" opacity=".72"/>
-              </g>
-
-              <!-- ===== head ===== -->
-              <g class="bob-head-g">
-
-                <!-- head block -->
-                <g>
-                  <polygon points="108,76 130,58 260,58 238,76" fill="#FDEBD2"/>
-                  <polygon points="238,76 260,58 260,172 238,190" fill="#C49A6F"/>
-                  <rect x="108" y="76" width="130" height="114" fill="url(#gTan)"/>
-                </g>
-
-                <!-- hair -->
-                <g>
-                  <polygon points="104,52 126,40 264,40 242,52" fill="#6E4429"/>
-                  <polygon points="242,52 264,40 264,80 242,90" fill="#2E1709"/>
-                  <rect x="104" y="52" width="138" height="36" fill="url(#gHair)"/>
-                  <rect x="96" y="62" width="24" height="62" rx="3" fill="#4E2C1A"/>
-                </g>
-
-                <!-- face -->
-                <g class="bob-eyes">
-                  <rect x="132" y="112" width="30" height="32" rx="9" fill="#3A2013"/>
-                  <rect x="186" y="112" width="30" height="32" rx="9" fill="#3A2013"/>
-                </g>
-                <path d="M165 150 H181 L178 164 Z" fill="#D2A071" opacity=".5"/>
-                <path d="M147 167 Q173 187 199 165" fill="none" stroke="#3A2013" stroke-width="8" stroke-linecap="round"/>
-              </g>
-            </g>
-          </svg>
-          </div>
-
-          <div class="name-tag">Bob</div>
-        </div>
-      </div>
-
       <!-- ---------------- Copy ---------------- -->
       <div class="copy-col">
         <h1>
-          <span class="hl-1">Wakatto is over,</span>
+          <span class="hl-1"><span class="hl-a">Wakatto</span> <span class="hl-b">is over,</span></span>
           <span class="hl-2">but we might come back.</span>
         </h1>
-
-        <p class="pill">
-          <svg class="bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          </svg>
-          <span>Stay tuned.</span>
-        </p>
       </div>
+
+      <!-- ---------------- The cast (four canvases) ---------------- -->
+      <div class="cast" id="cast"></div>
 
     </div>
 
